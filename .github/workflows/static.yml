@@ -18,8 +18,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p site/assets
-          for f in index.html styles.css lattice.js reveal.js bot.js reviews.js assets/carpet.jpg assets/lolita.jpg assets/miqat-book.jpg assets/miqat.jpg assets/skincleanse.jpg; do curl -fsSL "https://codesystems.surge.sh/$f" -o "site/$f"; done
-          python3 -c 'from pathlib import Path; p=Path("site/index.html"); s=p.read_text(); p.write_text(s.replace("</head>", "<link rel=\"canonical\" href=\"https://mrwyhyy600-a11y.github.io/code-systems/\"></head>"))'
+          for f in index.html styles.css lattice.js reveal.js bot.js reviews.js assets/carpet.jpg assets/lolita.jpg assets/miqat-book.jpg assets/miqat.jpg assets/skincleanse.jpg assets/og.png; do curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "https://codesystems.surge.sh/$f" -o "site/$f"; done
+          python3 -c 'from pathlib import Path; p=Path("site/index.html"); s=p.read_text(); c="<link rel=\"canonical\" href=\"https://mrwyhyy600-a11y.github.io/code-systems/\">"; p.write_text(s if c in s else s.replace("</head>", c + "</head>"))'
           printf 'User-agent: *\nAllow: /\n\nSitemap: https://mrwyhyy600-a11y.github.io/code-systems/sitemap.xml\n' > site/robots.txt
           printf '%s' "0becfab41d12f873f8e37e583c352d9d" > site/0becfab41d12f873f8e37e583c352d9d.txt
           printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mrwyhyy600-a11y.github.io/code-systems/</loc></url></urlset>\n' > site/sitemap.xml
