@@ -1,0 +1,33 @@
+name: Publish Code & Systems to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -e
+          mkdir -p site/assets
+          for f in index.html styles.css lattice.js reveal.js bot.js reviews.js assets/carpet.jpg assets/lolita.jpg assets/miqat-book.jpg assets/miqat.jpg assets/skincleanse.jpg; do curl -fsSL "https://codesystems.surge.sh/$f" -o "site/$f"; done
+          python3 -c 'from pathlib import Path; p=Path("site/index.html"); s=p.read_text(); p.write_text(s.replace("</head>", "<link rel=\\\"canonical\\\" href=\\\"https://mrwyhyy600-a11y.github.io/code-systems/\\\"></head>"))'
+          printf 'User-agent: *\nAllow: /\n\nSitemap: https://mrwyhyy600-a11y.github.io/code-systems/sitemap.xml\n' > site/robots.txt
+          printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mrwyhyy600-a11y.github.io/code-systems/</loc></url></urlset>\n' > site/sitemap.xml
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
