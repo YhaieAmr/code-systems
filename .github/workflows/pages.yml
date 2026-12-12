@@ -18,6 +18,7 @@ jobs:
           python3 -c 'from pathlib import Path; p=Path("site/index.html"); s=p.read_text(); p.write_text(s.replace("</head>", "<link rel=\"canonical\" href=\"https://mrwyhyy600-a11y.github.io/code-systems/\"></head>"))'
           printf 'User-agent: *\nAllow: /\n\nSitemap: https://mrwyhyy600-a11y.github.io/code-systems/sitemap.xml\n' > site/robots.txt
           printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://mrwyhyy600-a11y.github.io/code-systems/</loc></url></urlset>\n' > site/sitemap.xml
+          printf '%s' 'google-site-verification: google957eadf186e94e62.html' > site/google957eadf186e94e62.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
